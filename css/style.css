@@ -1,0 +1,87 @@
+@charset "utf-8";
+*,*::after,*::before{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box
+}
+body{
+    color: #4d5979;
+    display: flex;
+    height: 100vh;
+}
+.container{
+    width: 1200px;
+    margin: 0 auto;
+    padding: 64px;
+}
+.accordeion{}
+.accordeion .accordeion_item{
+    border-bottom: 1px solid #e5e5e5;
+}
+.accordeion .accordeion_item button{
+    display: block;
+    width: 100%;
+    padding: 16px 0px;
+    color: #7288a2;
+    font-size: 18px;
+    font-weight: 700;
+    border: none;
+    background: none;
+    text-align: left;
+
+    /* icon 중심점 */
+    position: relative;
+}
+.accordeion .accordeion_item button[aria-expanded = true]{
+    border-bottom: 2px solid #05b3f8;
+    color: #05b3f8;
+}
+.accordeion .accordeion_item button:hover,
+.accordeion .accordeion_item button:focus{
+    cursor: pointer;
+    color: #05b3f8;
+    outline: none;
+}
+.accordeion .accordeion_item button .accordeion_title{
+    padding: 5px 16px;
+    display: block;
+}
+.accordeion .accordeion_item button .icon{
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    border: 1px solid rgb(139, 134, 134);
+    border-radius: 50%;
+    position: absolute;
+    right: 10px;
+    top: 20px;
+}
+
+.accordeion .accordeion_item button .icon::before{
+    content: "";
+    display: block;
+    width: 10px;
+    height: 2px;
+    background: currentColor;
+    /* 부모의 컬러를 상속 */
+    position: absolute;
+    top: 9px;
+    left: 5px;
+}
+.accordeion .accordeion_item button .icon::after{
+    content: "";
+    display: block;
+    width: 2px;
+    height: 10px;
+    background: currentColor;
+    position: absolute;
+    top: 5px;
+    left: 9px;
+}
+.accordeion .accordeion_item button[aria-expanded = true] .icon::after{
+    width: 0;
+}
+
+.accordeion .accordeion_item .accordeion_content{}
+
+
